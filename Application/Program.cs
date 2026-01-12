@@ -1,5 +1,4 @@
-using System.Net.Mime;
-using System.Text.Json.Serialization;
+using Application;
 using JasperFx;
 using JasperFx.CodeGeneration;
 using JasperFx.Core;
@@ -10,6 +9,8 @@ using Marten.Exceptions;
 using Marten.Storage;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.Net.Http.Headers;
+using System.Net.Mime;
+using System.Text.Json.Serialization;
 using Weasel.Core;
 using Wolverine;
 using Wolverine.ErrorHandling;
@@ -90,7 +91,6 @@ public static class CritterPlugin
                 .IntegrateWithWolverine(opts =>
                 {
                     opts.UseWolverineManagedEventSubscriptionDistribution = true;
-                    opts.UseFastEventForwarding = true;
                 });
 
             return webApplication;
@@ -115,7 +115,13 @@ public static class CritterPlugin
                     .Or<ConcurrencyException>()
                     .RetryWithCooldown(1.Seconds(), 2.Seconds(), 5.Seconds());
 
-                opts.MessagePartitioning.UseInferredMessageGrouping();
+                // use a local partitioned queue for the ReproduceBug message type
+                opts.MessagePartitioning.UseInferredMessageGrouping()
+                    .ByMessage<ReproduceBug>(x => x.Name)
+                    .PublishToPartitionedLocalMessaging("repro", 8, topology =>
+                    {
+                        topology.Message<ReproduceBug>();
+                    });
             });
             webApplication.Services.ConfigureSystemTextJsonForWolverineOrMinimalApi(o =>
             {
@@ -137,8 +143,9 @@ public static class CritterPlugin
                 {
                     x.ApplicationAssembly = typeof(Program).Assembly;
 
+                    // Simulate production, except for database shizzle
                     x.Development.ResourceAutoCreate = AutoCreate.All;
-                    x.Development.GeneratedCodeMode = TypeLoadMode.Dynamic;
+                    x.Development.GeneratedCodeMode = TypeLoadMode.Static;
                     x.Development.AssertAllPreGeneratedTypesExist = true;
 
                     x.Production.GeneratedCodeMode = TypeLoadMode.Static;
