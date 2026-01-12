@@ -5,16 +5,32 @@ services:
       context: "/Users/rikharink/RiderProjects/Reproman"
       dockerfile: "Application/Dockerfile"
       target: "base"
+      args:
+        BUILD_CONFIGURATION: "Debug"
     command: []
     entrypoint:
-    - "dotnet"
-    - "/app/bin/Debug/net10.0/Application.dll"
+    - "/opt/JetBrains/RiderDebuggerTools/linux-arm64/JetBrains.Debugger.Worker"
+    - "--runtimeconfig"
+    - "/opt/JetBrains/RiderDebuggerTools/JetBrains.Debugger.Worker.runtimeconfig.json"
+    - "--mode=server"
+    - "--frontend-port=57000"
+    - "--backend-port=57200"
+    - "--roslyn-worker-port=57409"
+    - "--timeout=60"
     environment:
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      RIDER_DEBUGGER_LOG_DIR: "/var/opt/JetBrains/RiderDebuggerTools"
+      RESHARPER_LOG_CONF: "/etc/opt/JetBrains/RiderDebuggerTools/backend-log.xml"
     image: "application:dev"
-    ports: []
+    ports:
+    - "127.0.0.1:57009:57000"
+    - "127.0.0.1:57209:57200"
+    - "127.0.0.1:57409:57409"
     volumes:
     - "/Users/rikharink/RiderProjects/Reproman/Application:/app:rw"
     - "/Users/rikharink/RiderProjects/Reproman:/src:rw"
     - "/Users/rikharink/.nuget/packages:/home/app/.nuget/packages"
+    - "/Users/rikharink/.local/share/JetBrains/RiderRemoteDebugger/2025.3.1/LinuxArm64:/opt/JetBrains/RiderDebuggerTools"
+    - "/Users/rikharink/Applications/Rider.app/Contents/bin/backend-log.xml:/etc/opt/JetBrains/RiderDebuggerTools/backend-log.xml"
+    - "/Users/rikharink/Library/Logs/JetBrains/Rider2025.3/DebuggerWorker/JetBrains.Debugger.Worker.2026_1_12_20_02_05:/var/opt/JetBrains/RiderDebuggerTools:rw"
     working_dir: "/app"

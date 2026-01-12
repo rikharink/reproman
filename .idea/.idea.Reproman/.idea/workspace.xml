@@ -9,18 +9,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c67bdecf-d2cc-4697-98c4-91b0a36ba69d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.docker/postgres-init.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Application.csproj" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Application.http" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Program.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Properties/launchSettings.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/ReproEndpoint.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/appsettings.Development.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/appsettings.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Reproman.slnx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Reproman/.idea/httpRequests/http-requests-log.http" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Reproman/.idea/httpRequests/http-requests-log.http" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Reproman/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Reproman/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Reproman/Docker/compose.generated.override.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Reproman/Docker/compose.generated.override.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/Application/appsettings.Development.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Application/appsettings.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -170,7 +163,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1768241150045</updated>
-      <workItem from="1768241151225" duration="2386000" />
+      <workItem from="1768241151225" duration="3366000" />
     </task>
     <servers />
   </component>
@@ -196,6 +189,19 @@
           <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
           <option name="timeStamp" value="3" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Application/ReproEndpoint.cs</url>
+          <line>24</line>
+          <properties documentPath="$PROJECT_DIR$/Application/ReproEndpoint.cs" containingFunctionPresentation="Method 'Handle'">
+            <startOffsets>
+              <option value="602" />
+            </startOffsets>
+            <endOffsets>
+              <option value="659" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
