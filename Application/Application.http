@@ -1,0 +1,11 @@
+@Application_HostAddress = http://localhost:5099
+
+# Test scheduled message (should execute handler after 30 seconds)
+POST {{Application_HostAddress}}/api/v1/repro
+Content-Type: application/json
+
+{
+  "name": "Test Scheduled Message"
+}
+
+###

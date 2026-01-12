@@ -1,0 +1,13 @@
+POST http://localhost:5099/api/v1/repro
+Content-Type: application/json
+Content-Length: 38
+User-Agent: IntelliJ HTTP Client/JetBrains Rider 2025.3.1
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "Test Scheduled Message"
+}
+
+###
+

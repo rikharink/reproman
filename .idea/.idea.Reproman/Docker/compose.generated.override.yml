@@ -1,0 +1,20 @@
+# This is a generated file. Not intended for manual editing.
+services:
+  application:
+    build:
+      context: "/Users/rikharink/RiderProjects/Reproman"
+      dockerfile: "Application/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net10.0/Application.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "application:dev"
+    ports: []
+    volumes:
+    - "/Users/rikharink/RiderProjects/Reproman/Application:/app:rw"
+    - "/Users/rikharink/RiderProjects/Reproman:/src:rw"
+    - "/Users/rikharink/.nuget/packages:/home/app/.nuget/packages"
+    working_dir: "/app"

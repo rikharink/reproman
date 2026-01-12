@@ -1,0 +1,39 @@
+﻿services:
+  application:
+    image: application
+    build:
+      context: .
+      dockerfile: Application/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5099:8080"
+    networks:
+      - docker_network
+    depends_on:
+      postgresreproman:
+        condition: service_healthy
+  postgresreproman:
+    image: postgres:17
+    environment:
+      - POSTGRES_USER=docker-reproman
+      - POSTGRES_PASSWORD=6abk8a9A9ga8134zaoqlasim
+    volumes:
+      - ./.docker/postgres-init.sql:/docker-entrypoint-initdb.d/postgres-init.sql
+      - postgresreproman_data:/var/lib/postgresql/data
+    networks:
+      - docker_network
+    ports:
+      - 5544:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docker-reproman"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    labels:
+      com.jetbrains.rider.debug: "false"
+volumes:
+  postgresreproman_data:
+networks:
+  docker_network:
+    driver: bridge
