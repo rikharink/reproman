@@ -8,13 +8,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c67bdecf-d2cc-4697-98c4-91b0a36ba69d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Reproman/.idea/httpRequests/http-requests-log.http" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Reproman/.idea/httpRequests/http-requests-log.http" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Reproman/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Reproman/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Reproman/Docker/compose.generated.override.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Reproman/Docker/compose.generated.override.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/Application/appsettings.Development.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Application/appsettings.json" afterDir="false" />
-    </list>
+    <list default="true" id="c67bdecf-d2cc-4697-98c4-91b0a36ba69d" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -163,7 +157,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1768241150045</updated>
-      <workItem from="1768241151225" duration="3366000" />
+      <workItem from="1768241151225" duration="3422000" />
     </task>
     <servers />
   </component>
